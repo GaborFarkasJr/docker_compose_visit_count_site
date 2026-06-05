@@ -1,0 +1,18 @@
+# Version of docker-compose we are using
+# When creating two containers using docker-compose, we don't
+# need to go through any port declarations for use
+# (only when we want to access the front web/ main docker)
+version: '3'
+services:
+  # We can refer to the server by using its name, since we
+  # are using docker
+  redis-server:
+    # Build from an image
+    image: 'redis'
+  node-app:
+    restart: always
+    # Build from a Dockerfile locally
+    build: .
+    ports:
+      # - means an array
+      - "4001:8081"
